@@ -39,6 +39,10 @@ def kind(s):
 
 
 def main():
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        print(__doc__)
+        print("选项：--soft-run=N  连续 N 章软钩报警（默认 3）；-h/--help  打印本说明，退出码 0。")
+        return 0
     args = [x for x in sys.argv[1:] if not x.startswith("--soft-run")]
     soft_run = next((int(x.split("=")[1]) for x in sys.argv[1:] if x.startswith("--soft-run=")), 3)
     if len(args) != 1:

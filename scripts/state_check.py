@@ -25,6 +25,9 @@ REQUIRED = ["00-立项.md", "01-设定集.md", "02-人物卡.md", "03-大纲.md"
 
 
 def main():
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        print(__doc__)
+        return 0
     if len(sys.argv) != 2:
         print(__doc__)
         return 2
