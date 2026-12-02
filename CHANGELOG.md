@@ -11,3 +11,7 @@
 - 低风险修复：scripts/info_ledger_check.py、scripts/state_check.py 加 `--help`（打印用法，退出码 0）。
 - 其余：SKILL.md 触发词与步骤 0/4/5/6/7/8 加词表指针；anti-ai-tone.md、consistency.md、step-methods.md 加术语对照；metadata.version 1.3.0。
 - 未改动：8 步流程、A/B/C 档、不提供规避 AI 检测做法、发布由老朱本人操作。
+
+### 1.3.1 · 2026-12-02（后续小改）
+
+- 平台策划要求：词表里带数字的平台词条，平台分册（01 平台策划）已用官方来源核实的，改写成「平台S##（页面日期）」，与「词库S##」区分；其余仍标「未核实」。改了 references/glossary/platform-ops.md 的 14 条（整条核实 2、部分核实 12，部分核实的残留项仍标未核实），新增 references/glossary/sources-pt.md，改 references/glossary.md 与 scripts/lexicon_lookup.py 的说明措辞。词库 CSV 未改。

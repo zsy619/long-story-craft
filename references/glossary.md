@@ -1,6 +1,6 @@
 # 术语表总入口（按需加载，不要通读）
 
-> 来源：老朱提供的小说行业词库（534 条，`references/lexicon/novel-lexicon-2026-12-02.csv`，原文件只读不改）+ 团队资料包 2026-12-02 的五份专家稿（大纲节奏、正文主笔、设定档案、审校去腔；平台策划分册未并入，见下）。
+> 来源：老朱提供的小说行业词库（534 条，`references/lexicon/novel-lexicon-2026-12-02.csv`，原文件只读不改）+ 团队资料包 2026-12-02 的五份专家稿（大纲节奏、正文主笔、设定档案、审校去腔；平台策划分册的词条未并入，只收它的来源表 glossary/sources-pt.md 用于核验，见下）。
 > 何时读：遇到行业词、平台行话、病症命名、落笔词、AI 腔词句，或想核对某个叫法时。先看下表选**一个**词表，不要一次全开。
 
 ## 词表一览
@@ -14,11 +14,11 @@
 | glossary/writing-craft.md | 33 | 第 6 步：场景、视角、对白、转场、潜台词、描写、注水、流水账、章首章尾等落笔词 |
 | glossary/ai-tone-patterns.md | 55 | 第 6、8 步：AI 腔高发词句（审校清单与词库合并），配 anti-ai-tone.md |
 | glossary/proofreading-editing.md | 59 | 第 8 步：错字病句、标点数字、校对与审稿流程（三审三校、退修） |
-| glossary/platform-ops.md | 104 | 平台行话、连载状态、签约/全勤/均订/追读/书测/推荐位、IP 与行业统计（带数字的只是线索） |
+| glossary/platform-ops.md | 104 | 平台行话、连载状态、签约/全勤/均订/追读/书测/推荐位、IP 与行业统计（带数字的先看条目里的「核验」行） |
 | glossary/genre-tags.md | 77 | 第 1 步：频道、题材、起点标签、流派、桥段、人物标签 |
 | glossary/ai-writing.md | 34 | AI 辅助写作词（提示词、一致性巡检、AI 政策词）；AI 腔词句见 ai-tone-patterns |
 
-来源表：glossary/ol-sources.md（大纲节奏分册 OL-R##）、sources-wr.md（正文主笔）、sources-ct.md（设定档案）、sources-ed.md（审校去腔）。短篇、文学、叙事学、修辞、出版与版权类词条在 short-story-craft 的 references/glossary-index.md；词库里的这些行也能用 `python3 scripts/lexicon_lookup.py <词>` 直接查。
+来源表：glossary/ol-sources.md（大纲节奏分册 OL-R##）、sources-pt.md（平台分册 平台S1–S40）、sources-wr.md（正文主笔）、sources-ct.md（设定档案）、sources-ed.md（审校去腔）。短篇、文学、叙事学、修辞、出版与版权类词条在 short-story-craft 的 references/glossary-index.md；词库里的这些行也能用 `python3 scripts/lexicon_lookup.py <词>` 直接查。
 
 ## 怎么读条目
 
@@ -29,7 +29,7 @@
 ## 三条纪律
 
 1. **词库来源编号 S##、KB 无法核实**：词库没有附来源对照表。它们不等于团队资料包平台分册的 S1–S40，也不等于 platform-matrix.md 的 [F1][Q1][J1][Y1][R1]。KB 条目一律按「无外部出处」对待。
-2. **平台数字不当规则**：签约门槛、分成、全勤、推荐位、数据指标等带数字的词条，词库口径只作线索；规则只认 novel-expert-team 的 platform-matrix.md 里带来源的条目，其余写「未核实」。社区口径（社群常说的及格线、战绩榜传闻）只能写成「社区说法」。已能与平台分册对上的，条目的「核验」行写明一致或不一致。平台分册（平台策划）本身未并入本技能。
+2. **平台数字不当规则**：签约门槛、分成、全勤、推荐位、数据指标等带数字的词条，词库口径只作线索。其中平台分册（01 平台策划）已用官方来源（官方、官方摘录）核实过的，条目里写成「平台S##（页面日期）」，并给出平台分册条目号，对照表见 glossary/sources-pt.md；该编号与「词库S##」是两套编号。查不到或平台分册标未核实的仍写「未核实」。规则只认 novel-expert-team 的 platform-matrix.md 里带来源的条目，其余写「未核实」。社区口径（社群常说的及格线、战绩榜传闻）只能写成「社区说法」。已能与平台分册对上的，条目的「核验」行写明一致或不一致；平台分册的来源表另存为 glossary/sources-pt.md，分册正文本身未并入本技能。
 3. **未核实就是未核实**：「失踪人口」（读者口头禅）、「回收率」（伏笔表内部计数）、「硬伤」（无出版规章定义）、副本/番外的词义、单一冲突的叫法、留白的定义等标了未核实的词条，只作术语说明，不得写成规则、达标线或定论。
 
 ## 立场
