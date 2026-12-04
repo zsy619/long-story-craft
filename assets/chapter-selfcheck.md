@@ -54,6 +54,6 @@
 - [ ] 外貌与环境描写符合 references/description-usage.md（一次一个能反推过去的细节，不堆词表）
 
 ## 存档（第 7 步）
-- [ ] 章节摘要、信息账本、伏笔债务表、时间线、进度已更新；新人物/新术语已登记
+- [ ] 章节摘要、信息账本、伏笔债务表、时间线、进度已更新；新人物/新术语已登记；本章在场人物、道具与能力、知情范围已核
 - [ ] `python3 scripts/info_ledger_check.py`、`foreshadow_check.py`、`state_check.py` 已运行，错误已处理
 - [ ] 每 20 章、每卷收尾：`python3 scripts/book_alarms.py <书目录>` 已运行，报警已处理或已告知用户
