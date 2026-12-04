@@ -1,7 +1,7 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
   updated: "2026-12-04"
 description: >-
   中文长篇小说（网文，十万到百万字）全流程写作技能：从一句话创意做立项卡与承诺卡、设定、人物卡、分卷大纲、章纲，逐章写正文；用设定集、伏笔债务表、信息账本、爽点账本、时间线保持前后一致；按冰火小说写作罗盘审校、去AI腔；按赛道（年代重生、古言穿书、现言甜宠、都市神豪系统、都市异能）给章长、爽点密度、钩子默认值，并做卖点缺席、承诺人物缺席、打脸冷却、重名、文风突变等长线报警。用户说开新书、开坑、写长篇、写网文、搭大纲、做章纲、续写第N章、人设崩了、设定矛盾、伏笔忘收、节奏拖、开头留不住人、改稿、去AI味、自检清单、五道门、问网文术语或行话，或丢来大纲、设定集、前文要求续写时使用。不适用于短篇或微型小说（用
@@ -40,6 +40,7 @@ description: >-
 - 只有创意/题材 → 「开新书」，从第 1 步起。
 - 有大纲缺设定或人物 → 先补第 2/3 步。
 - 「续写」「接着写」→ 先**读档**，再进第 5/6 步。
+- 「断更」「复更」「收尾」「完本」「烂尾」→ 先读 references/serial-continuity.md，只做档案对账和公告；结局怎么排交给大纲节奏专家。
 - 给成稿要求改，或问「开头能不能留人」→ 第 8 步（开头只做「第一眼」体检，见 examples/05-opening-infowall-vs-situation.md）。
 - 只说「写本小说」等残缺输入 → 先问题材、篇幅目标、主角与卖点（至多 3 问），见 examples/02-incomplete-input.md。
 产出：一句话告诉用户「判断你在第 X 步，接下来做 Y」。缺立项/大纲时不直接写正文（用户要「先试写个开头」除外，标注试写）。
@@ -53,7 +54,7 @@ description: >-
 
 ### 第 2 步：世界观与力量体系 → 01-设定集.md
 动作：只建会被剧情用到的设定：世界规则、力量/职业体系（等级、获取、代价、上限）、势力、地理、术语表。
-合格标准：每种能力都有代价；等级体系撑得住全书升级；不与立项冲突。详见 §2。玄幻、仙侠或无样本赛道的元素清单见 references/genre-notes-pack.md。
+合格标准：每种能力都有代价；等级体系撑得住全书升级；不与立项冲突。详见 §2。玄幻、仙侠或无样本赛道的元素清单见 references/genre-notes-pack.md；古风历史（§4）、科幻自设（§5）、种族档案（§6）也在其中，金手指与力量体系自查见 step-methods.md §2。
 
 ### 第 3 步：人物与关系 → 02-人物卡.md
 动作：主要人物各一张卡（欲望、恐惧、底线、说话方式、弧光、标志性道具/梗、是否承诺人物；情感对象写「与主角共同面对的一件事」），主角另填：
@@ -77,7 +78,7 @@ description: >-
 - **第一眼**（第 1 章、每卷首章、新主视角登场时必查）：三秒三问——这是谁的事？跟我有没有关？我不管会不会难受？立一个有具体麻烦的人，风景挂在人身上；先普通后特殊（爽文可先给两三段屈辱处境）。开头三段是「时间地点 + 世界规则 + 身份」信息墙 → 一票否决（角色口吻包装的不算，纯叙述设定段一次 ≤500 字）。核心设定最晚在第 1 章章末亮出；首个硬爽点不晚于赛道默认。
 - **一口气**：强度靠「这件事和这个人的过去连上了」，不靠加形容词；快段要有人，慢段要有事。
 - **长记忆**：一个场景一个感知中心（CP、信息差文可双主视角交替），视角偏心且看得不全；人物靠习惯性、有代价的动作和可回扣的道具/梗立住；两个都对的价值相撞时作者不裁决。
-红线：不改已定设定；新名词/新人物必须登记；不搬运他人原文。落笔词（转场、潜台词、侧面描写、注水、流水账、视角等）见 references/glossary/writing-craft.md。反注水识别与描写用法见 references/chapter-craft-pack.md、description-usage.md。
+红线：不改已定设定；新名词/新人物必须登记；不搬运他人原文。落笔词（转场、潜台词、侧面描写、注水、流水账、视角等）见 references/glossary/writing-craft.md。反注水识别与描写用法见 references/chapter-craft-pack.md、description-usage.md；打斗场面见 chapter-craft-pack.md 第 6 节。
 合格标准：逐项过 assets/chapter-selfcheck.md；`python3 scripts/ai_tone_scan.py <章节>` 无高危项（裁决词超阈值、信息墙是提示，逐条人工判断）；`python3 scripts/word_count.py <书目录> --target <单章字数>` 在 ±15% 内。
 
 ### 第 7 步：一致性维护（每写完一章必做）
@@ -112,6 +113,7 @@ description: >-
 | references/longrun-structures.md | 卖点引擎、承诺人物、风险自检、道具梗、接力表、单元剧；中段疲劳 |
 | references/step-methods.md、consistency.md | 第 1-6 步产出不合格时；第 7 步、读档、状态文件缺失、长线报警 |
 | references/pack-supplements.md | 资料包增补总入口（2026-12-04）；再按需打开 outline / chapter / genre / description 分册 |
+| references/serial-continuity.md | 断更公告与复更、烂尾补救时的收尾清债、完本前对账（档案侧；存稿、完本后开新书两节待老朱定） |
 | references/anti-ai-tone.md、failure-diagnosis.md | 写正文前与语言修订；审校、「写崩了」 |
 | references/glossary.md | 遇到行业词、平台行话、病症命名、落笔词、AI 腔词句时：先读它，再只开它指向的单个词表；也可 `python3 scripts/lexicon_lookup.py <词>` 查词库原行 |
 | assets/project-card.md、world-bible.md、character-card.md、outline.md、chapter-outline.md | 第 1-5 步复制填写 |
