@@ -1,7 +1,7 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   updated: "2026-12-04"
 description: >-
   中文长篇小说（网文，十万到百万字）全流程写作技能：从一句话创意做立项卡与承诺卡、设定、人物卡、分卷大纲、章纲，逐章写正文；用设定集、伏笔债务表、信息账本、爽点账本、时间线保持前后一致；按冰火小说写作罗盘审校、去AI腔；按赛道（年代重生、古言穿书、现言甜宠、都市神豪系统、都市异能）给章长、爽点密度、钩子默认值，并做卖点缺席、承诺人物缺席、打脸冷却、重名、文风突变等长线报警。用户说开新书、开坑、写长篇、写网文、搭大纲、做章纲、续写第N章、人设崩了、设定矛盾、伏笔忘收、节奏拖、开头留不住人、改稿、去AI味、自检清单、五道门、问网文术语或行话，或丢来大纲、设定集、前文要求续写时使用。不适用于短篇或微型小说（用
@@ -85,7 +85,7 @@ description: >-
 合格标准：`python3 scripts/state_check.py <书目录>` 通过；报警已处理或已告知用户。未完成本步，不报告「本章完成」。详见 references/consistency.md（含资料包增补的在场、道具与提醒项）；账本术语（伏笔表、信息账本、读档包、知情范围）见 references/glossary/continuity-defects.md，「回收率」只是伏笔表内部计数，未核实为行业术语，不设达标线。
 
 ### 第 8 步：审校修订（含罗盘五维体检）
-动作：先查硬伤（设定、OOC、债务、节奏、AI 腔、错字语病），再做**罗盘五维体检**（查项同第 1-7 步，逐条用 assets/self-check-gates.md 判**过/不过**：写不出具体句子即不过；【找人测】项交真人读者，标「待真人测」；新稿开头只查第一道门，全稿五道门串联、前门不过后门不评，单章重点查第三、四道门）。出问题清单（位置、维度、问题、改法），用户确认后只改同意的范围。AI 腔、错字病句的命名见 references/glossary/ai-tone-patterns.md、proofreading-editing.md；去 AI 腔是为了好读，不是为了躲检测。注水与节奏的资料包增补见 references/chapter-craft-pack.md。
+动作：先查硬伤（设定、OOC、债务、节奏、AI 腔、错字语病），再做**罗盘五维体检**（查项同第 1-7 步，逐条用 assets/self-check-gates.md 判**过/不过**：写不出具体句子即不过；【找人测】项交真人读者，标「待真人测」；新稿开头只查第一道门，全稿五道门串联、前门不过后门不评，单章重点查第三、四道门）。出问题清单（位置、维度、问题、改法、严重度），用户确认后只改同意的范围。AI 腔、错字病句的命名见 references/glossary/ai-tone-patterns.md、proofreading-editing.md；去 AI 腔是为了好读，不是为了躲检测。注水与节奏的资料包增补见 references/chapter-craft-pack.md；基础校对、对白、视角越界、切换衔接等细查项见 references/step-methods.md §8。
 判断：「放多」「软钩多」先对照赛道默认值，别直接判成节奏问题；中段疲劳先跑 book_alarms.py。
 合格标准：每条修改对应一条问题；不顺手改剧情；改后同步状态文件。体检格式见 references/writing-compass.md，诊断见 references/failure-diagnosis.md。
 
