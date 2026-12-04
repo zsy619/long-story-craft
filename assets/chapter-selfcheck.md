@@ -50,6 +50,8 @@
 - [ ] `python3 scripts/ai_tone_scan.py <章节>` 无高危项
 - [ ] 无「以下是正文」「希望你喜欢」等元话语
 - [ ] 至少 3 处只属于此场景的具体细节
+- [ ] 对照 references/chapter-craft-pack.md 第 5 节，无典型注水征象（或已说明保留理由）
+- [ ] 外貌与环境描写符合 references/description-usage.md（一次一个能反推过去的细节，不堆词表）
 
 ## 存档（第 7 步）
 - [ ] 章节摘要、信息账本、伏笔债务表、时间线、进度已更新；新人物/新术语已登记

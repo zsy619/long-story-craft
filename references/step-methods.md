@@ -56,6 +56,8 @@
 
 - **术语对照**（2026-12-02）：总纲/卷纲/章纲/细纲、卷、单元剧的各家叫法见 references/glossary/outline-structure.md；爽点、钩子、张放、虐点甜点毒点见 references/glossary/pacing-hooks.md。词库与大纲节奏分册里的外部教程数字（章长、爽点间隔、钩子占比）是单站说法，不替换本节与 genre-playbook.md 的样本观察值。
 
+- **资料包增补**（2026-12-04）：开书七问、总纲与细纲分工、可选线清单见 references/outline-methods-pack.md；无样本赛道的元素与侦探公平竞赛见 references/genre-notes-pack.md。其中的章长、高潮间隔只是社区说法，不替换本节与 genre-playbook.md。
+
 ## §5 章纲
 
 - 一章 2-4 个场景；每个场景写：地点、在场人物、目的、冲突、场景结束时的变化。
@@ -80,3 +82,5 @@
 - **结尾**：落在钩子上，不落在总结、感悟或「新的一天开始了」上。
 
 - **术语对照**：转场、潜台词、侧面描写、衬托、细节描写、注水/水文、流水账、视角（跳视角、感知中心）等落笔词见 references/glossary/writing-craft.md（正文主笔分册与词库合并，保留落笔用法与出处）；AI 腔词句见 references/glossary/ai-tone-patterns.md。
+
+- **资料包增补**：反注水识别、开篇类型与伏笔技法见 references/chapter-craft-pack.md；描写用法见 references/description-usage.md。
