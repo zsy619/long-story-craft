@@ -2,7 +2,7 @@
 """长线报警：扫 chapters/ 全部正文 + 立项卡「报警配置」+ 人物卡 + 爽点账本（只用标准库）。
 
 用法:
-  python3 book_alarms.py <书目录> [--window 20] [--absent 30] [--cooldown 8]
+  python3 book_alarms.py <书目录> [--layout default|yanyan] [--window 20] [--absent 30] [--cooldown 8]
                          [--style-window 10] [--style-jump 0.3] [--json]
 
 读取：
@@ -27,7 +27,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import body_text, chapter_no, cn_to_int, count_chars, parse_md_table, to_int  # noqa: E402
+from _common import (  # noqa: E402
+    body_text, chapter_no, cn_to_int, count_chars, parse_md_table, to_int,
+    resolve_layout, chapters_dir, find_state_file,
+)
 
 # 赛道默认间隔（章）：中爽点、大爽点、打脸冷却。来源 genre-playbook.md 一，为单本样本观察值。
 GENRES = {
@@ -63,8 +66,8 @@ def read_config(book):
     return cfg
 
 
-def load_chapters(book):
-    d = book / "chapters"
+def load_chapters(book, layout="default"):
+    d = chapters_dir(book, layout)
     files = [f for f in d.glob("*") if f.suffix in (".md", ".txt") and chapter_no(f.name)] if d.is_dir() else []
     files.sort(key=lambda f: chapter_no(f.name))
     return [(chapter_no(f.name), body_text(f)) for f in files]
@@ -121,10 +124,11 @@ def main():
     ap.add_argument("--cooldown", type=int, default=0, help="0=按赛道默认")
     ap.add_argument("--style-window", type=int, default=10)
     ap.add_argument("--style-jump", type=float, default=0.3)
+    ap.add_argument("--layout", default="default", help="default|yanyan")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     book = Path(a.book)
-    chaps = load_chapters(book)
+    chaps = load_chapters(book, resolve_layout(getattr(args, 'layout', 'default')))
     if not chaps:
         print("chapters/ 下没有带章号的章节文件")
         return 2
@@ -162,7 +166,7 @@ def main():
             hints.append(f"承诺人物「{name}」在已写章节中从未出现")
 
     # 3 打脸冷却 / 爽点断档
-    ledger = book / "state/爽点账本.md"
+    ledger = find_state_file(book, "state/爽点账本.md", resolve_layout(getattr(args, "layout", "default")))
     if ledger.exists():
         rows = parse_md_table(ledger.read_text(encoding="utf-8"))
         kcol = next((h for h in (rows[0] if rows else {}) if "章" in h), None)

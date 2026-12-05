@@ -2,7 +2,9 @@
 """检查信息账本（罗盘·下一章硬作业）。
 
 用法:
-  python3 info_ledger_check.py <state/信息账本.md>
+  python3 info_ledger_check.py <state/信息账本.md> [--layout default|yanyan]
+
+--layout yanyan：若只有弱列，进入弱模式提示；不得把弱模式静默当成五列差额检查已通过；缺五列时仍 rc=2。
 
 信息账本为一行一章的 Markdown 表格，必需五列：
   章次 / 读者知道什么（累计）/ 主角知道什么（累计）/ 谁知道得最多 / 本章差额
@@ -39,12 +41,27 @@ def kind(s):
 
 
 def main():
-    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    raw = list(sys.argv[1:])
+    if any(x in ("-h", "--help") for x in raw):
         print(__doc__)
-        print("选项：--soft-run=N  连续 N 章软钩报警（默认 3）；-h/--help  打印本说明，退出码 0。")
+        print("选项：--soft-run=N  连续 N 章软钩报警（默认 3）；--layout default|yanyan；-h/--help  打印本说明，退出码 0。")
         return 0
-    args = [x for x in sys.argv[1:] if not x.startswith("--soft-run")]
-    soft_run = next((int(x.split("=")[1]) for x in sys.argv[1:] if x.startswith("--soft-run=")), 3)
+    layout = "default"
+    if "--layout" in raw:
+        i = raw.index("--layout")
+        if i + 1 >= len(raw):
+            print(__doc__); return 2
+        from _common import resolve_layout
+        layout = resolve_layout(raw[i + 1])
+        raw = raw[:i] + raw[i + 2:]
+    soft_run = 3
+    kept = []
+    for x in raw:
+        if x.startswith("--soft-run="):
+            soft_run = int(x.split("=")[1])
+        else:
+            kept.append(x)
+    args = kept
     if len(args) != 1:
         print(__doc__)
         return 2
@@ -60,6 +77,10 @@ def main():
             col[k] = hit[0]
     missing = [KEYS[k] for k in KEYS if k not in col]
     if missing:
+        if layout == "yanyan":
+            print(f"[错误] 信息账本缺列：{'、'.join(missing)}（需要五列：章次/读者知道/主角知道/谁知道得最多/本章差额）")
+            print("[提示] layout=yanyan 弱模式：若书内只有「信息/谁知道/谁不知道」，请另维护 LSC 五列表，或接受本检查未通过；弱模式不得记为五列差额已通过。")
+            return 2
         print(f"[错误] 信息账本缺列：{'、'.join(missing)}（需要五列：章次/读者知道/主角知道/谁知道得最多/本章差额）")
         return 2
     settle = next((h for h in header if "结算" in h), None)
