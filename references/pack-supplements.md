@@ -16,6 +16,8 @@
 
 一致性相关的增补写在 [consistency.md](consistency.md)「资料包增补」一节，供第 0、7 步使用。书名与简介检查项见 outline-methods-pack.md 末节，供第 1 步选用。
 
+2026-12-05 六包对照第一节写在会被执行的步骤和模板里，不另立一套账：立项与平台见 step-methods.md §1 和 assets/project-card.md；大纲与章纲见 §4、§5 和 assets/outline.md、chapter-outline.md；正文见 glossary/writing-craft.md（对白要办成哪一件、转场怎么接、章末三避、换视角）；开篇抓手与卖点分步见 chapter-craft-pack.md §1；连贯见 consistency.md；去腔三层（架构 → 推进 → 字句）见 anti-ai-tone.md 与 step-methods.md §8。描写本轮不另加条。
+
 ## 明确不采用
 
 - 洗稿、搬运、代发，以及任何隐瞒或规避 AI 检测的做法。去 AI 腔是为了好读，不是为了躲检测。
