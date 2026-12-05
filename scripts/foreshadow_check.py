@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import parse_md_table, to_int  # noqa: E402
+from _common import parse_md_table, to_int, resolve_layout, remap_foreshadow_headers  # noqa: E402
 
 OPEN = {"未回收", "部分回收", ""}
 
@@ -34,14 +34,19 @@ def main():
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--far", type=int, default=50, help="远期揭示阈值（章）")
     a = ap.parse_args()
+    layout = resolve_layout(a.layout)
     rows = parse_md_table(Path(a.table).read_text(encoding="utf-8"))
+    rows = remap_foreshadow_headers(rows, layout)
+    if layout == "yanyan":
+        print("layout=yanyan：已尝试映射盐言伏笔列；缺逻辑列仍 rc≠0")
     if not rows:
         print("伏笔表为空或无表格")
         return 0
     need = ["编号", "伏笔内容", "埋设章", "计划回收章", "状态"]
     miss = [c for c in need if c not in rows[0]]
     if miss:
-        print(f"伏笔表缺列：{'、'.join(miss)}")
+        hint = "；可试 --layout yanyan" if layout == "default" else ""
+        print(f"伏笔表缺列：{'、'.join(miss)}{hint}")
         return 2
     has_debt = "债型" in rows[0] and "大小" in rows[0]
     hints = []

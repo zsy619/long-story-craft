@@ -69,3 +69,84 @@ def parse_md_table(text):
 def to_int(s):
     m = re.search(r"\d+", s or "")
     return int(m.group()) if m else None
+
+# --- layout adapters (board T4; --layout yanyan) ---
+
+YANYAN_STATE_ALIASES = {
+    "state/进度.md": ["continuity/进度.md", "continuity/progress.md", "story-bible.md"],
+    "state/伏笔表.md": ["continuity/foreshadowing.md", "continuity/伏笔表.md", "continuity/伏笔.md"],
+    "state/信息账本.md": ["continuity/信息账本.md", "continuity/info-ledger.md", "continuity/知情.md"],
+    "state/章节摘要.md": ["continuity/章节摘要.md", "continuity/summaries.md"],
+    "state/时间线.md": ["continuity/时间线.md", "continuity/timeline.md"],
+    "state/爽点账本.md": ["continuity/爽点账本.md", "continuity/payoff.md"],
+}
+
+YANYAN_FORESHADOW_COLS = {
+    "编号": ["编号", "伏笔编号", "ID", "id"],
+    "伏笔内容": ["伏笔内容", "具体线索", "线索", "内容"],
+    "埋设章": ["埋设章", "埋设小节", "埋设节", "出现章"],
+    "计划回收章": ["计划回收章", "预期回收", "计划回收", "回收节"],
+    "状态": ["状态", "回收状态"],
+}
+
+
+def resolve_layout(layout: str):
+    """Return layout name; only default and yanyan supported."""
+    layout = (layout or "default").strip().lower()
+    if layout in ("", "default", "lsc"):
+        return "default"
+    if layout in ("yanyan", "yy", "salt"):
+        return "yanyan"
+    raise SystemExit(f"未知 --layout：{layout}（支持 default / yanyan）")
+
+
+def chapters_dir(book: Path, layout: str = "default") -> Path:
+    if layout == "yanyan":
+        for name in ("manuscript", "稿件", "chapters"):
+            d = book / name
+            if d.is_dir():
+                return d
+        return book / "manuscript"
+    return book / "chapters"
+
+
+def find_state_file(book: Path, rel: str, layout: str = "default") -> Path:
+    """rel like state/伏笔表.md. Under yanyan, try continuity aliases."""
+    p = book / rel
+    if layout != "yanyan":
+        return p
+    if p.exists():
+        return p
+    for alt in YANYAN_STATE_ALIASES.get(rel, []):
+        q = book / alt
+        if q.exists():
+            return q
+    q = book / "continuity" / Path(rel).name
+    if q.exists():
+        return q
+    return p
+
+
+def remap_foreshadow_headers(rows, layout: str = "default"):
+    """Under yanyan, alias salt columns to LSC logical names."""
+    if layout != "yanyan" or not rows:
+        return rows
+    header = list(rows[0].keys())
+    mapping = {}
+    for logical, aliases in YANYAN_FORESHADOW_COLS.items():
+        for a in aliases:
+            hit = next((h for h in header if h.strip() == a or a in h), None)
+            if hit:
+                mapping[logical] = hit
+                break
+    if not mapping:
+        return rows
+    out = []
+    for r in rows:
+        nr = dict(r)
+        for logical, actual in mapping.items():
+            if logical not in nr and actual in nr:
+                nr[logical] = nr[actual]
+        out.append(nr)
+    return out
+
