@@ -1,8 +1,8 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.6.4"
-  updated: "2026-12-05"
+  version: "1.6.6"
+  updated: "2026-12-12"
 description: >-
   中文长篇网文全流程：立项、设定、人物、大纲、章纲、逐章正文与状态账本；按冰火罗盘与赛道默认值审校去腔并做长线报警。用户说开新书、写长篇/网文、搭大纲、续写第N章、人设崩了、伏笔忘收、去AI味、五道门时使用。短篇走short-story-craft；不接剧本与投稿；不洗稿。
 ---
@@ -23,7 +23,7 @@ description: >-
 4. **章章有事，章章有差额**：每章有一句话说得清的变化，差额与上一章不同。
 5. **卖点不准无声消失**：主卖点、承诺人物、爽点来源都要提前排接力（references/longrun-structures.md）。
 6. **已定稿即法律**：确认过的设定、人物、已发布章节不擅改；有矛盾先报告、给方案、等确认。审查通过只表示问题单已验收，不等于正文已改；改正文须另派或由作者自改，且修订计划确认后再动已定稿章节。信息不足只问最关键的 1-3 个问题；用户说「你定」才自主决定并写进状态文件。
-7. **作者闭嘴**：写场景不写总结，不替读者裁决（叙述中裁决词按阈值删）。去 AI 腔见 references/anti-ai-tone.md：按架构 → 推进 → 字句看，只为好读，不是为了躲检测。
+7. **作者闭嘴**：写场景不写总结，不替读者裁决（叙述中裁决词按阈值删）。去 AI 腔见 references/anti-ai-tone.md：按架构 → 推进 → 字句看，只为好读，不是为了躲检测。逐类判法、逐章流程、判定项见 references/anti-ai-tone-playbook.md，找可疑句位置用 scripts/ai_tone_locate.py。
 
 拿不准时回到罗盘收口：**给他一个位置，让他把自己放进去。**
 
@@ -51,7 +51,7 @@ description: >-
 ### 第 1 步：立项定位 → 00-立项.md
 动作：先定**赛道**，按 references/genre-playbook.md 预填单章字数、开篇时机、爽点间隔；选题三问之后过**篇幅闸门**（不设未核实总字数门槛；撑不住长篇就改荐短篇或中篇）。再填立项卡：题材（复合题材声明主辅；生命周期只写阶段和理由，不附题材清单）、**目标读者**（兼写阅读场景，不附在书名简介上）、卖点、**主消费点**（单线）、持续欲望、阻力、情绪承诺、字数分卷、参考风格、**核心卖点引擎**、**故事推进引擎**（接下来约 10–20 章靠什么往下跑）、**承诺人物**、报警配置。对标写清失败发生在哪一阶段。若做平台对比，只用定性问句，答不出标「未核实」，不写收益、分成、过稿数字；主平台只推荐一个，由作者拍板。写**承诺卡**：「一个____的人，必须____，否则____。」最后做**伦理与审核风险自检**（references/longrun-structures.md §7）。书名候选标注取名角度，避开空壳与标题党。
 判断：承诺卡填不满 → 再收窄；第一空是「天才/大佬」→ 改成被逼到特殊位置的普通人；「重生者」须同时满足低位或有羞耻缺口、可计时的灾难期限、金手指是受限的信息优势；风险自检命中 → 给降级写法，按用户决定；与名作高度重合 → 给差异化方向；说不清主消费点或推进引擎 → 先补再排平台；点子只能撑住一次反转 → 不硬推长篇。
-合格标准：承诺卡三空具体，「否则」后是主角承受不起的代价；赛道默认值、阅读场景、主消费点、两个引擎和风险自检已写进立项卡。详见 references/step-methods.md §1 与 assets/project-card.md。书名与简介的社区检查项见 references/outline-methods-pack.md 第 5 节。收到拒稿时，先做立项卡上的规格复核，再做第 8 步的叙事侧对照，不另起流程。
+合格标准：承诺卡三空具体，「否则」后是主角承受不起的代价；赛道默认值、阅读场景、主消费点、两个引擎和风险自检已写进立项卡。详见 references/step-methods.md §1 与 assets/project-card.md。书名与简介的社区检查项见 references/outline-methods-pack.md 第 5 节。主平台为七猫时另读 references/qimao-notes.md（社区说法，不是平台规则）：第 1–3 章加查 5 项，不改赛道默认数字。收到拒稿时，先做立项卡上的规格复核，再做第 8 步的叙事侧对照，不另起流程。
 
 ### 第 2 步：世界观与力量体系 → 01-设定集.md
 动作：只建会被剧情用到的设定：世界规则、力量/职业体系（等级、获取、代价、上限）、势力、地理、术语表。
@@ -87,7 +87,7 @@ description: >-
 合格标准：`python3 scripts/state_check.py <书目录>` 通过；报警已处理或已告知用户。未完成本步，不报告「本章完成」，也不得开写下一章。硬伤或落账对不上、或脚本未跑通且人工对账未完成：先交坏账可见清单（见第 0 步），标「隔离」（缺上游等则标「卡住」）；标「隔离」后禁止开写下一章，解除条件见 consistency.md「章后闭环与隔离」。前提变更后分清仍有效事实与已作废计划，旧钩子不得回灌。跨章转场锚点（过了多久、谁在场、谁已知什么）记入时间线或待确认，类型可写「转场」；怎么接归正文，下一拍归章纲。人设「不像同一人」时按五层对账（见 consistency.md）。进度完成状态可标「隔离」或「卡住」，二者不得标通过；已标完成后若要重写该章，先撤完成标记再改（见 assets/progress.md）。审查通过不等于已改稿。详见 references/consistency.md（含资料包增补的在场、道具、提醒与转场锚点）；账本术语（伏笔表、信息账本、读档包、知情范围）见 references/glossary/continuity-defects.md，「回收率」只是伏笔表内部计数，未核实为行业术语，不设达标线。
 
 ### 第 8 步：审校修订（含罗盘五维体检）
-动作：先查硬伤（设定、OOC、债务、节奏、AI 腔、错字语病），再做**罗盘五维体检**（查项同第 1-7 步，逐条用 assets/self-check-gates.md 判**过/不过**：写不出具体句子即不过；【找人测】项交真人读者，标「待真人测」；新稿开头只查第一道门，全稿五道门串联、前门不过后门不评，单章重点查第三、四道门）。扫描命中不是劣稿证据，假阳性单标，不据此改写；脚本未跑通写「未跑」，不得写成通过。去腔按功能和效果诊断，不按禁词计数；三种动作分开（只诊断 / 最小改 / 重写），去腔分三层（架构 → 推进 → 字句），只为好读。问题清单另标性质（客观矛盾或口味）和改法范围。检查主线是否被支线或程序场面占镜、无关文字是否过多；节末只检查是否停在解释、总结或力散之后，不在这里教怎么写。转场缺锚由本步标出。出问题清单（位置、维度、问题、改法、严重度、性质、改法范围、动作），用户确认后只改同意的范围。审查通过不等于已改稿。AI 腔、错字病句的命名见 references/glossary/ai-tone-patterns.md、proofreading-editing.md；去 AI 腔是为了好读，不是为了躲检测。注水与节奏的资料包增补见 references/chapter-craft-pack.md；细查项见 references/step-methods.md §8。用户带来拒稿时：规格复核（第 1 步立项卡）与叙事侧对照并列，原话照录，不另起流程，不承诺过稿。
+动作：先查硬伤（设定、OOC、债务、节奏、AI 腔、错字语病），再做**罗盘五维体检**（查项同第 1-7 步，逐条用 assets/self-check-gates.md 判**过/不过**：写不出具体句子即不过；【找人测】项交真人读者，标「待真人测」；新稿开头只查第一道门，全稿五道门串联、前门不过后门不评，单章重点查第三、四道门）。扫描命中不是劣稿证据，假阳性单标，不据此改写；脚本未跑通写「未跑」，不得写成通过。去腔按功能和效果诊断，不按禁词计数；三种动作分开（只诊断 / 最小改 / 重写），去腔分三层（架构 → 推进 → 字句），只为好读。问题清单另标性质（客观矛盾或口味）和改法范围。检查主线是否被支线或程序场面占镜、无关文字是否过多；节末只检查是否停在解释、总结或力散之后，不在这里教怎么写。转场缺锚由本步标出。出问题清单（位置、维度、问题、改法、严重度、性质、改法范围、动作），用户确认后只改同意的范围。审查通过不等于已改稿。AI 腔、错字病句的命名见 references/glossary/ai-tone-patterns.md、proofreading-editing.md；去 AI 腔是为了好读，不是为了躲检测。注水与节奏的资料包增补见 references/chapter-craft-pack.md；细查项见 references/step-methods.md §8。用户带来拒稿时：规格复核（第 1 步立项卡）与叙事侧对照并列，原话照录，不另起流程，不承诺过稿；七猫拒稿语可按 references/qimao-notes.md §3 拆成可核对项。
 判断：「放多」「软钩多」先对照赛道默认值，别直接判成节奏问题；中段疲劳先跑 book_alarms.py；口味项不得否决已确认的风格，也不得单独退回。
 合格标准：每条修改对应一条问题；不顺手改剧情；改后同步状态文件。向用户交付问题清单或修订说明前，列出 3 个可能缺陷并至少处理 1 个（或写明为何不改）。长设定/长大纲修订只出最小补丁或分段修改说明，禁止无必要全量重印。体检格式见 references/writing-compass.md，诊断见 references/failure-diagnosis.md。
 
@@ -115,14 +115,15 @@ description: >-
 | references/step-methods.md、consistency.md | 第 1-6 步产出不合格时；第 7 步、读档、状态文件缺失、长线报警 |
 | references/pack-supplements.md | 资料包增补总入口（2026-12-04）；再按需打开 outline / chapter / genre / description 分册 |
 | references/serial-continuity.md | 断更公告与复更、烂尾补救时的收尾清债、完本前对账（档案侧；存稿、完本后开新书两节待老朱定） |
-| references/anti-ai-tone.md、failure-diagnosis.md | 写正文前与语言修订；审校、「写崩了」 |
+| references/qimao-notes.md | 主平台为七猫：第 1 步、第 1–3 章加查；七猫拒稿的叙事侧对照（社区说法，非平台规则） |
+| references/anti-ai-tone.md、anti-ai-tone-playbook.md、failure-diagnosis.md | 写正文前与语言修订；审校、「写崩了」 |
 | references/glossary.md | 遇到行业词、平台行话、病症命名、落笔词、AI 腔词句时：先读它，再只开它指向的单个词表；也可 `python3 scripts/lexicon_lookup.py <词>` 查词库原行 |
 | assets/project-card.md、world-bible.md、character-card.md、outline.md、chapter-outline.md | 第 1-5 步复制填写 |
 | assets/progress.md、foreshadow-table.md、info-ledger.md、payoff-ledger.md、chapter-summary.md、timeline.md | 开书建 state/，每章更新 |
 | assets/chapter-selfcheck.md、quality-checklist.md | 每章正文后逐项判定；修改本技能前 |
 | assets/self-check-gates.md | 第 8 步体检、全稿体检、开头体检：五道门二值清单（老朱提供的《小说自检清单》） |
 | scripts/（黑盒） | 只运行、只读用法或 `--help`，**不读源码**；未跑写「未跑」，不得标通过 |
-| scripts/word_count.py、ai_tone_scan.py | 第 6 步写完、第 8 步修订后 |
+| scripts/word_count.py、ai_tone_scan.py、ai_tone_locate.py | 第 6 步写完、第 8 步修订后 |
 | scripts/lexicon_lookup.py | 按词查 references/lexicon/ 的词库原行（只读） |
 | scripts/info_ledger_check.py、foreshadow_check.py、state_check.py | 第 7 步存档后、续写读档前 |
 | scripts/book_alarms.py | 每 20 章、每卷收尾、中段没劲时 |

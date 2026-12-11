@@ -12,7 +12,7 @@
 - **冰火小说写作罗盘**：五关——第一眼（定人立境）、同路人（同敌同病）、下一章（差额生悬）、一口气（张放有度，欠还有章）、长记忆（不裁决断）。每关三层：看懂、想看、放不下。原文与长篇落地见 `references/writing-compass.md`。
 - **赛道手册**：年代重生·单元、古言穿书·CP、现言甜宠、都市神豪·系统、都市异能·升级。每个赛道是 1 本样本的观察值，写进立项卡后以立项卡为准；没有样本的赛道沿用罗盘默认值。见 `references/genre-playbook.md`。
 - **状态与账本**：进度、伏笔债务表、信息账本、爽点账本、章节摘要、时间线，外加立项卡、设定集、人物卡、大纲和章纲。模板在 `assets/`。
-- **辅助脚本**：`state_check`、`word_count`、`ai_tone_scan`、`foreshadow_check`、`info_ledger_check`、`book_alarms`。只使用 Python 标准库。
+- **辅助脚本**：`state_check`、`word_count`、`ai_tone_scan`、`ai_tone_locate`、`foreshadow_check`、`info_ledger_check`、`book_alarms`。只使用 Python 标准库。
 
 ## 仓库结构
 
@@ -160,6 +160,13 @@ python3 scripts/ai_tone_scan.py <章节文件或目录> --opening
 python3 scripts/ai_tone_scan.py <章节文件> --json --verdict-per-k 1.0
 ```
 
+定位可疑句（只读，给出行号·段号·句号和规则编号；是线索，不是检测）：
+
+```bash
+python3 scripts/ai_tone_locate.py <章节文件或目录>
+python3 scripts/ai_tone_locate.py <章节文件> --layer 推进 --json
+```
+
 检查信息账本（一行一章，必需五列：章次、读者知道、主角知道、谁知道得最多、本章差额）：
 
 ```bash
@@ -212,7 +219,9 @@ python3 scripts/book_alarms.py <书目录> --window 20 --absent 30 --json
 | `references/step-methods.md` | 第 1–6 步产出不合格，需要把方法写细的时候。 |
 | `references/consistency.md` | 第 7 步、读档顺序、状态文件缺了什么、长线报警。 |
 | `references/anti-ai-tone.md` | 写正文前，以及改语言、去 AI 腔时。 |
+| `references/anti-ai-tone-playbook.md` | 逐章去 AI 味：三层 20 类清单、修改顺序、过关标准、判定项。 |
 | `references/failure-diagnosis.md` | 审校，或使用者说「写崩了」时，按症状查该改哪一份文件。 |
+| `references/qimao-notes.md` | 主平台为七猫：第 1 步、第 1–3 章加查；七猫拒稿的叙事侧对照（社区说法，不是平台规则）。 |
 
 ## 写的时候守住的几条
 

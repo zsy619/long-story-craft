@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 1.6.6 · 2026-12-12
+
+按老朱「skill 添加去 ai 味」补强。立场不变：只为好读，不是为了躲检测；不写降 AI 率、躲识别的做法；用了 AI 辅助的稿子照实勾选申报。
+
+- 新增 references/anti-ai-tone-playbook.md：三层（架构 4、推进 7、字句 9，共 20 类）清单，每类有「怎么判 / 怎么改 / 自拟示例」；逐章去 AI 味流程（定动作 → 扫 → 三层逐项 → 复核 → 交付）、过关标准、防过度改；12 条只有「过 / 不过」的判定项；「不算问题」清单；来源与未采纳项。
+- 新增 scripts/ai_tone_locate.py：只读定位器，输出可疑句的行号·段号·句号、规则编号和片段；复用 ai_tone_scan.py 的词表只为给位置，没有改 ai_tone_scan.py 的词表与分级。
+- assets/chapter-selfcheck.md：新增「去 AI 味」一节 12 条判定项（assets/self-check-gates.md 是老朱提供的清单，没有动）。
+- references/anti-ai-tone.md、failure-diagnosis.md、step-methods.md §8、qimao-notes.md §7、README.md、SKILL.md：各加指针；SKILL.md description 不变；版本 1.6.6。
+- 思路来源：lieflat-less-ai-tone（CC BY-NC 4.0，只取思路、用本技能的话和网文例子重写，未复制文字、代码、数字）、story-deslop（许可证未核实，仅取思路）、七猫专栏社区说法（见 qimao-notes.md）。人类与 AI 文本的统计数字、检测打分、降识别率做法一概不采。
+
+## 1.6.5 · 2026-12-12
+
+据七猫作家论坛专栏「拒稿到签约：过稿经验分享」（https://bbs.qimao.com/column/6859f2539995c ，手机版公开页，共 26 篇，2026-12-12 全部读完）整理的写作心得，写入 long-story-craft。26 篇里只有 1 篇出自七猫编辑，其余是作者自述，全部按「社区说法」处理，不当平台规则；帖子里的百分比、字数门槛、稿费与全勤数字一律不采用，不改赛道默认值与任何脚本。去 AI 腔是为了好读，不是为了躲检测。
+
+- 新增 references/qimao-notes.md：七猫向开篇加查 5 项（主角首段在场、出场人物数、第 3 章前目标 / 障碍 / 要做的事三句话、旁支伏笔后移、空转段）；七猫常见拒稿语 → 叙事侧可核对项对照表；受压指向爆发、兑现带收益的补充检查；人设补查；更新与存稿的社区做法（数字不入规则）；AI 说法提示（不改档位）；未采纳清单及原因；来源表。
+- SKILL.md：第 1 步、第 8 步各加一句指针，参考索引加一行；版本 1.6.5。
+- assets/chapter-selfcheck.md：新增「七猫向加查（主平台为七猫时选用）」一节。
+- references/failure-diagnosis.md：加「七猫拒稿语很笼统」一行；references/step-methods.md §8 拒稿叙事侧对照加指针；references/genre-playbook.md 加「平台向默认值（七猫）」一节，只指路、不改数字；assets/project-card.md 拒稿规格处加指针；references/pack-supplements.md、README.md 索引加行。
+- 注：本文件此前没有 1.6.4 条目，本条不补写。
+
 ## 1.6.3
 - 作者偏好卡；--layout yanyan 调用说明与脚本接口；B 组多条。T1 已按确认升硬闸：落账或硬伤未过则标隔离，禁止开写下一章（consistency.md「章后闭环与隔离」、第 7 步、progress.md）。
 
