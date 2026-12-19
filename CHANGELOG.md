@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.8.0 · 2026-12-20
+- 升级 `scripts/five_gates_check.py`：去腔门禁并入 50 分去 AI 味评分卡（总分 <40 或任一维 <7 记 P1）、声线锚点与 `--voice-ref` 声线保真对比、中文 AI 套话与叙述中公文/互联网黑话检测（记 P2）；新增 `--deai50-only`；`--json` 新增 `deai50` 字段；既有判定与退出码保持兼容。
+- 新增 `references/deai-scorecard-and-voice.md`：先体检后改写、声线锚点锁定、50 分评分卡、定向重写闭环与长篇跨章声线口径。
+- 更新 `SKILL.md` 至 v1.8.0。
+
 ## 1.7.0 · 2026-12-20
 - 新增 `scripts/five_gates_check.py`：纯 Python 3 标准库一键五道门与章后联合体检脚本，按 `P0/P1/P2` 输出去 AI 味高危项、单章破折号上限、单章字数容差、角色对白声口方差、章末说教线索及 `state/` 账本完备度（支持 `--json`）。
 - 新增 `references/context-reset-and-four-tables.md`：固化「文件即记忆（Context Reset）」读档卡、跨章四张一致性表（道具链表/时间锚表/术语表/关键数字表）与角色声口差异化自检法。
