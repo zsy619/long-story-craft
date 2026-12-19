@@ -1,8 +1,8 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.6.6"
-  updated: "2026-12-12"
+  version: "1.7.0"
+  updated: "2026-12-20"
 description: >-
   中文长篇网文全流程：立项、设定、人物、大纲、章纲、逐章正文与状态账本；按冰火罗盘与赛道默认值审校去腔并做长线报警。用户说开新书、写长篇/网文、搭大纲、续写第N章、人设崩了、伏笔忘收、去AI味、五道门时使用。短篇走short-story-craft；不接剧本与投稿；不洗稿。
 ---
@@ -131,3 +131,7 @@ description: >-
 | examples/01-typical-idea-to-chapter1.md、04-continue-with-state.md | 开新书的产出颗粒度；续写 |
 | examples/02-incomplete-input.md、03-adversarial-rewrite-request.md | 输入不足；要求照搬他人作品 |
 | examples/05-opening-infowall-vs-situation.md | 写开头前、问「开头能不能留人」 |
+
+### 新增：五道门聚合门禁与跨章四表（v1.7.0）
+- 跨会话续写按 `references/context-reset-and-four-tables.md` 读取最小读档卡并维护道具链表、时间锚表、术语表与关键数字表。
+- 章后可一键运行 `python3 scripts/five_gates_check.py <章节.md> --target <目标字数> --book-dir <书目录>`，输出 `P0/P1/P2` 分级体检（含去 AI 味高危项、破折号上限、对白声口差异度与状态账本完备度）。
