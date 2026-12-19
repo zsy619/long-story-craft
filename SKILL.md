@@ -1,7 +1,7 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   updated: "2026-12-20"
 description: >-
   中文长篇网文全流程：立项、设定、人物、大纲、章纲、逐章正文与状态账本；按冰火罗盘与赛道默认值审校去腔并做长线报警。用户说开新书、写长篇/网文、搭大纲、续写第N章、人设崩了、伏笔忘收、去AI味、五道门时使用。短篇走short-story-craft；不接剧本与投稿；不洗稿。
@@ -135,3 +135,8 @@ description: >-
 ### 新增：五道门聚合门禁与跨章四表（v1.7.0）
 - 跨会话续写按 `references/context-reset-and-four-tables.md` 读取最小读档卡并维护道具链表、时间锚表、术语表与关键数字表。
 - 章后可一键运行 `python3 scripts/five_gates_check.py <章节.md> --target <目标字数> --book-dir <书目录>`，输出 `P0/P1/P2` 分级体检（含去 AI 味高危项、破折号上限、对白声口差异度与状态账本完备度）。
+
+### 新增：去腔门禁的 50 分去 AI 味评分卡与声线保真（v1.8.0）
+- 第 6 步写完、第 8 步修订前，先跑 `python3 scripts/five_gates_check.py <章节.md> --deai50-only` 出改前体检并记下声线锚点；改后加 `--voice-ref <改前稿>` 复测。
+- `five_gates_check.py` 把 50 分评分卡并入去腔门禁：总分 <40 或任一维 <7 记 **P1**（需定向重写并复测）；叙述中的公文/互联网黑话、中文 AI 套话累计偏多记 P2 提示。细则见 `references/deai-scorecard-and-voice.md`。
+- 立场不变：扫描命中与分数是线索，不是劣稿证据；去 AI 味只为好读，不为躲检测。
