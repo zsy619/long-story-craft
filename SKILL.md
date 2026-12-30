@@ -1,7 +1,7 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.8.0"
+  version: "1.8.1"
   updated: "2026-12-20"
 description: >-
   中文长篇网文全流程：立项、设定、人物、大纲、章纲、逐章正文与状态账本；按冰火罗盘与赛道默认值审校去腔并做长线报警。用户说开新书、写长篇/网文、搭大纲、续写第N章、人设崩了、伏笔忘收、去AI味、五道门时使用。短篇走short-story-craft；不接剧本与投稿；不洗稿。
@@ -51,7 +51,7 @@ description: >-
 ### 第 1 步：立项定位 → 00-立项.md
 动作：先定**赛道**，按 references/genre-playbook.md 预填单章字数、开篇时机、爽点间隔；选题三问之后过**篇幅闸门**（不设未核实总字数门槛；撑不住长篇就改荐短篇或中篇）。再填立项卡：题材（复合题材声明主辅；生命周期只写阶段和理由，不附题材清单）、**目标读者**（兼写阅读场景，不附在书名简介上）、卖点、**主消费点**（单线）、持续欲望、阻力、情绪承诺、字数分卷、参考风格、**核心卖点引擎**、**故事推进引擎**（接下来约 10–20 章靠什么往下跑）、**承诺人物**、报警配置。对标写清失败发生在哪一阶段。若做平台对比，只用定性问句，答不出标「未核实」，不写收益、分成、过稿数字；主平台只推荐一个，由作者拍板。写**承诺卡**：「一个____的人，必须____，否则____。」最后做**伦理与审核风险自检**（references/longrun-structures.md §7）。书名候选标注取名角度，避开空壳与标题党。
 判断：承诺卡填不满 → 再收窄；第一空是「天才/大佬」→ 改成被逼到特殊位置的普通人；「重生者」须同时满足低位或有羞耻缺口、可计时的灾难期限、金手指是受限的信息优势；风险自检命中 → 给降级写法，按用户决定；与名作高度重合 → 给差异化方向；说不清主消费点或推进引擎 → 先补再排平台；点子只能撑住一次反转 → 不硬推长篇。
-合格标准：承诺卡三空具体，「否则」后是主角承受不起的代价；赛道默认值、阅读场景、主消费点、两个引擎和风险自检已写进立项卡。详见 references/step-methods.md §1 与 assets/project-card.md。书名与简介的社区检查项见 references/outline-methods-pack.md 第 5 节。主平台为七猫时另读 references/qimao-notes.md（社区说法，不是平台规则）：第 1–3 章加查 5 项，不改赛道默认数字。收到拒稿时，先做立项卡上的规格复核，再做第 8 步的叙事侧对照，不另起流程。
+合格标准：承诺卡三空具体，「否则」后是主角承受不起的代价；赛道默认值、阅读场景、主消费点、两个引擎和风险自检已写进立项卡。详见 references/step-methods.md §1 与 assets/project-card.md。书名与简介的社区检查项见 references/outline-methods-pack.md 第 5 节。主平台为七猫时另读 references/qimao-notes.md（社区说法，不是平台规则）：第 1–3 章加查 5 项，不改赛道默认数字。主平台为番茄时另读 references/fanqie-writer-academy.md 第 1、2、7 节。收到拒稿时，先做立项卡上的规格复核，再做第 8 步的叙事侧对照，不另起流程。
 
 ### 第 2 步：世界观与力量体系 → 01-设定集.md
 动作：只建会被剧情用到的设定：世界规则、力量/职业体系（等级、获取、代价、上限）、势力、地理、术语表。
@@ -116,6 +116,7 @@ description: >-
 | references/pack-supplements.md | 资料包增补总入口（2026-12-04）；再按需打开 outline / chapter / genre / description 分册 |
 | references/serial-continuity.md | 断更公告与复更、烂尾补救时的收尾清债、完本前对账（档案侧；存稿、完本后开新书两节待老朱定） |
 | references/qimao-notes.md | 主平台为七猫：第 1 步、第 1–3 章加查；七猫拒稿的叙事侧对照（社区说法，非平台规则） |
+| references/fanqie-writer-academy.md | 主平台为番茄：第 1 步选题与书名简介标签、第 6 步前三章（开篇 1000 字三要素）、中后期防崩、签约与推荐验证期、完结、平台低质与 AI 口径（v1.8.1） |
 | references/anti-ai-tone.md、anti-ai-tone-playbook.md、failure-diagnosis.md | 写正文前与语言修订；审校、「写崩了」 |
 | references/glossary.md | 遇到行业词、平台行话、病症命名、落笔词、AI 腔词句时：先读它，再只开它指向的单个词表；也可 `python3 scripts/lexicon_lookup.py <词>` 查词库原行 |
 | assets/project-card.md、world-bible.md、character-card.md、outline.md、chapter-outline.md | 第 1-5 步复制填写 |
