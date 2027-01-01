@@ -1,8 +1,8 @@
 ---
 name: long-story-craft
 metadata:
-  version: "1.8.1"
-  updated: "2026-12-20"
+  version: "1.9.0"
+  updated: "2027-01-01"
 description: >-
   中文长篇网文全流程：立项、设定、人物、大纲、章纲、逐章正文与状态账本；按冰火罗盘与赛道默认值审校去腔并做长线报警。用户说开新书、写长篇/网文、搭大纲、续写第N章、人设崩了、伏笔忘收、去AI味、五道门时使用。短篇走short-story-craft；不接剧本与投稿；不洗稿。
 ---
@@ -118,6 +118,7 @@ description: >-
 | references/qimao-notes.md | 主平台为七猫：第 1 步、第 1–3 章加查；七猫拒稿的叙事侧对照（社区说法，非平台规则） |
 | references/fanqie-writer-academy.md | 主平台为番茄：第 1 步选题与书名简介标签、第 6 步前三章（开篇 1000 字三要素）、中后期防崩、签约与推荐验证期、完结、平台低质与 AI 口径（v1.8.1） |
 | references/anti-ai-tone.md、anti-ai-tone-playbook.md、failure-diagnosis.md | 写正文前与语言修订；审校、「写崩了」 |
+| `references/oh-story-craft-supplement.md` | 第 4、5 步排纲四问、跨段期待交接、写纲前查缺；第 5、6 步新增内容分三级、详略四档、重头戏四拍；第 6、7 步跨章三核；第 8 步审稿补三问、作者只说感受时的症状对照、中后期纵向漂移四查（v1.9.0，改写自 oh-story） |
 | references/glossary.md | 遇到行业词、平台行话、病症命名、落笔词、AI 腔词句时：先读它，再只开它指向的单个词表；也可 `python3 scripts/lexicon_lookup.py <词>` 查词库原行 |
 | assets/project-card.md、world-bible.md、character-card.md、outline.md、chapter-outline.md | 第 1-5 步复制填写 |
 | assets/progress.md、foreshadow-table.md、info-ledger.md、payoff-ledger.md、chapter-summary.md、timeline.md | 开书建 state/，每章更新 |
@@ -141,3 +142,9 @@ description: >-
 - 第 6 步写完、第 8 步修订前，先跑 `python3 scripts/five_gates_check.py <章节.md> --deai50-only` 出改前体检并记下声线锚点；改后加 `--voice-ref <改前稿>` 复测。
 - `five_gates_check.py` 把 50 分评分卡并入去腔门禁：总分 <40 或任一维 <7 记 **P1**（需定向重写并复测）；叙述中的公文/互联网黑话、中文 AI 套话累计偏多记 P2 提示。细则见 `references/deai-scorecard-and-voice.md`。
 - 立场不变：扫描命中与分数是线索，不是劣稿证据；去 AI 味只为好读，不为躲检测。
+
+### 新增：oh-story 长篇方法补充（v1.9.0）
+- 排纲四问、跨段期待交接、每批章纲前六项查缺：第 4、5 步用，见 `references/oh-story-craft-supplement.md` 第 1–3 节。
+- 新增内容分三级（直接写 / 写了要登记 / 先问作者）、详略四档、重头戏四拍与高潮篇幅：第 5、6 步用，见同页第 4–6 节。
+- 跨章三核、审稿补三问与「删过程留结果」、作者只说感受时的症状对照、中后期纵向漂移四查：第 6–8 步用，见同页第 7–10 节。
+- 只补检查方法，不改罗盘、赛道默认值、状态账本与五道门；不采用 oh-story 的平台数字。

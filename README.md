@@ -220,6 +220,7 @@ python3 scripts/book_alarms.py <书目录> --window 20 --absent 30 --json
 | `references/consistency.md` | 第 7 步、读档顺序、状态文件缺了什么、长线报警。 |
 | `references/anti-ai-tone.md` | 写正文前，以及改语言、去 AI 腔时。 |
 | `references/anti-ai-tone-playbook.md` | 逐章去 AI 味：三层 20 类清单、修改顺序、过关标准、判定项。 |
+| `references/oh-story-craft-supplement.md` | 排纲四问、跨段期待交接、新增内容分三级、详略四档、重头戏四拍、审稿补三问、症状对照、中后期纵向漂移四查（v1.9.0，改写自 oh-story）。 |
 | `references/failure-diagnosis.md` | 审校，或使用者说「写崩了」时，按症状查该改哪一份文件。 |
 | `references/qimao-notes.md` | 主平台为七猫：第 1 步、第 1–3 章加查；七猫拒稿的叙事侧对照（社区说法，不是平台规则）。 |
 
